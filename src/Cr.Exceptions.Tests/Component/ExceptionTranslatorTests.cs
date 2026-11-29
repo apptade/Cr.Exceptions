@@ -29,7 +29,7 @@ public sealed class ExceptionTranslatorTests
     private static ExceptionTranslator GetDefaultTranslator()
     {
         return new ExceptionTranslatorBuilder()
-            .Map<InternalException>(ex => new ConflictException(ex))
+            .Map<InternalException>(ex => new ConflictException(innerException: ex))
             .Build();
     }
 }

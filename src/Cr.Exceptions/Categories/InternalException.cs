@@ -2,9 +2,8 @@
 
 public class InternalException : CrException
 {
-    private const string DefaultMessage = "An unexpected internal error occurred.";
+    protected const string DefaultMessage = "An unexpected internal error occurred.";
 
-    public InternalException(Exception? innerException = null) : base(DefaultMessage, innerException) { }
-
-    public InternalException(ImmutableArray<CrError> errors, Exception? innerException = null) : base(errors, DefaultMessage, innerException) { }
+    public InternalException(ImmutableArray<CrError> errors = default, string? message = null, Exception? innerException = null)
+        : base(errors, message ?? DefaultMessage, innerException) { }
 }
