@@ -6,7 +6,7 @@ public class CrException : Exception
 
     public CrException(ImmutableArray<CrError> errors, string? message = null, Exception? innerException = null) : base(message, innerException)
     {
-        if (!errors.IsDefault)
+        if (!errors.IsDefaultOrEmpty)
         {
             errors.ThrowIfContainsNull();
         }
