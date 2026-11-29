@@ -1,4 +1,4 @@
-name: NuGet Packages Publisher
+name: NuGet packages publisher
 
 on:
   push:
@@ -14,25 +14,20 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
-
-      - run: dotnet restore
-
-      - run: dotnet build -c Release --no-restore
 
       - name: Pack
         env:
           VERSION: ${{ github.ref_name }}
         run: |
-          dotnet pack \
+          dotnet pack src/ \
             -c Release \
-            --no-build \
             -o ./artifacts \
-            -p:PackageVersion=${VERSION#v}
+            -p:PackageVersion="${VERSION#v}"
 
       - name: NuGet Login
         id: login
@@ -42,7 +37,7 @@ jobs:
 
       - name: Publish
         run: |
-          dotnet nuget push "./artifacts/*.nupkg" \
+          dotnet nuget push ./artifacts/*.nupkg \
             --source https://api.nuget.org/v3/index.json \
             --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
             --skip-duplicate
