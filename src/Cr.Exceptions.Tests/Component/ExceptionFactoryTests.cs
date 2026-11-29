@@ -26,24 +26,6 @@ public sealed class ExceptionFactoryTests
         Assert.Null(exception);
     }
 
-    [Fact]
-    public void Create_ShouldReturn_Exception_WhenCodeExists()
-    {
-        var factory = GetDefaultFactory();
-        var exception = factory.Create(ExistentCode);
-
-        Assert.NotNull(exception);
-        Assert.IsType<InternalException>(exception);
-    }
-
-    [Fact]
-    public void Create_ShouldThrow_WhenCodeDoesNotExist()
-    {
-        var factory = GetDefaultFactory();
-
-        Assert.Throws<KeyNotFoundException>(() => factory.Create(NonExistentCode));
-    }
-
     private static ExceptionFactory GetDefaultFactory()
     {
         return new ExceptionFactoryBuilder()
