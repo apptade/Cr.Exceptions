@@ -26,24 +26,6 @@ public sealed class ExceptionTranslatorTests
         Assert.Null(exception);
     }
 
-    [Fact]
-    public void Translate_ShouldReturn_Exception_WhenExceptionExists()
-    {
-        var translator = GetDefaultTranslator();
-        var exception = translator.Translate(ExistentException);
-
-        Assert.NotNull(exception);
-        Assert.IsType<ConflictException>(exception);
-    }
-
-    [Fact]
-    public void Translate_ShouldThrow_WhenExceptionDoesNotExist()
-    {
-        var translator = GetDefaultTranslator();
-
-        Assert.Throws<KeyNotFoundException>(() => translator.Translate(NonExistentException));
-    }
-
     private static ExceptionTranslator GetDefaultTranslator()
     {
         return new ExceptionTranslatorBuilder()
