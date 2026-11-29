@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Description>Core part for .NET with custom categories and errors, factory and translator.</Description>
-    <PackageTags>exception;exceptions;errors;factory;translator</PackageTags>
+    <Description>$(PackageId) is a .NET framework for structured error handling, providing: custom exceptions, error model, factory, and translator.</Description>
+    <PackageTags>$(PackageTags);exceptions;errors;error-handling;exception-handling</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
