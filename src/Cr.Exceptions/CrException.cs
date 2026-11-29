@@ -2,15 +2,14 @@
 
 public class CrException : Exception
 {
-    public CrException(string? message = null, Exception? innerException = null) : base(message, innerException)
-    {
-        Errors = [];
-    }
+    public CrException(string? message = null, Exception? innerException = null) : base(message, innerException) { }
 
     public CrException(ImmutableArray<CrError> errors, string? message = null, Exception? innerException = null) : base(message, innerException)
     {
-        errors.ThrowIfDefault();
-        errors.ThrowIfContainsNull();
+        if (!errors.IsDefault)
+        {
+            errors.ThrowIfContainsNull();
+        }
 
         Errors = errors;
     }
