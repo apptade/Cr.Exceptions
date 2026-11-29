@@ -9,6 +9,5 @@ public class ExceptionTranslatorBuilder : MapBuilder<Type, Func<Exception, CrExc
         return this;
     }
 
-    public ExceptionTranslator Build()
-        => new(BuildFrozenDictionary());
+    public ExceptionTranslator Build() => new(BuildFrozenDictionary());
 }
