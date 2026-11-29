@@ -7,5 +7,9 @@ public class StatusCodeMap : TypeMap<int>
     internal StatusCodeMap(FrozenDictionary<Type, int> frozenDictionary) : base(frozenDictionary) { }
 
     public bool TryFind(CrException exception, [MaybeNullWhen(false)] out int statusCode)
-        => TryGetByHierarchy(exception.GetType(), out statusCode);
+    {
+        ArgumentNullException.ThrowIfNull(exception);
+
+        return TryGetByHierarchy(exception.GetType(), out statusCode);
+    }
 }
