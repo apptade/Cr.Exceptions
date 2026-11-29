@@ -15,6 +15,5 @@ public abstract class MapBuilder<TKey, TValue> where TKey : notnull
         }
     }
 
-    protected FrozenDictionary<TKey, TValue> BuildFrozenDictionary(IEqualityComparer<TKey>? comparer = null)
-        => _map.ToFrozenDictionary(comparer);
+    protected FrozenDictionary<TKey, TValue> BuildFrozenDictionary(IEqualityComparer<TKey>? comparer = null) => _map.ToFrozenDictionary(comparer);
 }
