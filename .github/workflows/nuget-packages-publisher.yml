@@ -32,12 +32,12 @@ jobs:
 
       - name: Pack
         env:
-          INPUT_VERSION: ${{ inputs.version }}
+          PACKAGE_VERSION: ${{ inputs.version }}
         run: |
           dotnet pack \
             -c Release \
             -o ./artifacts \
-            -p:PackageVersion="${INPUT_VERSION:#v}"
+            -p:PackageVersion="$PACKAGE_VERSION"
 
       - name: NuGet Login
         id: login
