@@ -1,9 +1,11 @@
 name: NuGet packages publisher
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        type: string
 
 jobs:
   publish:
@@ -22,12 +24,12 @@ jobs:
 
       - name: Pack
         env:
-          VERSION: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           dotnet pack \
             -c Release \
             -o ./artifacts \
-            -p:PackageVersion="${VERSION#v}"
+            -p:PackageVersion="${INPUT_VERSION:#v}"
 
       - name: NuGet Login
         id: login
