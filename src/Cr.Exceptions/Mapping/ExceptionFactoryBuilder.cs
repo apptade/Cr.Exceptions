@@ -11,6 +11,5 @@ public class ExceptionFactoryBuilder : MapBuilder<string, Func<CrException>>
         return this;
     }
 
-    public ExceptionFactory Build()
-        => new(BuildFrozenDictionary(StringComparer.Ordinal));
+    public ExceptionFactory Build() => new(BuildFrozenDictionary(StringComparer.Ordinal));
 }
