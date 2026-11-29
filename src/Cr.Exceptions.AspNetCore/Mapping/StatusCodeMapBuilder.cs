@@ -13,8 +13,7 @@ public class StatusCodeMapBuilder : MapBuilder<Type, int>
         return this;
     }
 
-    public StatusCodeMap Build()
-        => new(BuildFrozenDictionary());
+    public StatusCodeMap Build() => new(BuildFrozenDictionary());
 
     private static void ThrowIfInvalidStatusCode(int statusCode)
     {

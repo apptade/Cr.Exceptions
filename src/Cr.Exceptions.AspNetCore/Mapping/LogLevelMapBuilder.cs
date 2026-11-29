@@ -13,8 +13,7 @@ public class LogLevelMapBuilder : MapBuilder<Type, LogLevel>
         return this;
     }
 
-    public LogLevelMap Build()
-        => new(BuildFrozenDictionary());
+    public LogLevelMap Build() => new(BuildFrozenDictionary());
 
     private static void ThrowIfInvalidLogLevel(LogLevel logLevel)
     {
