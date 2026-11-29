@@ -24,7 +24,7 @@ jobs:
         env:
           VERSION: ${{ github.ref_name }}
         run: |
-          dotnet pack src/ \
+          dotnet pack \
             -c Release \
             -o ./artifacts \
             -p:PackageVersion="${VERSION#v}"
