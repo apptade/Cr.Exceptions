@@ -20,11 +20,13 @@ builder.Services
     .AddCrExceptionHandler()
     .AddCrStatusCodeMapping(builder =>
     {
-        // Configure
+        builder.AddDefaultMappings();
+        // Your config
     })
     .AddCrLogLevelMapping(builder =>
     {
-        // Configure
+        builder.AddDefaultMappings();
+        // Your config
     });
 
 app.UseExceptionHandler();
@@ -39,8 +41,8 @@ When a `CrException` is thrown:
 ```csharp
 public sealed class KeycloakInvalidGrantException : ValidationException
 {
-    private static readonly ImmutableArray<CrError> _errors
-        = [new("IdentityInvalidGrant", "The authorization grant is invalid.")];
+    private static readonly ImmutableArray<CrError> _errors =
+        [new("IdentityInvalidGrant", "The authorization grant is invalid.")];
 
     public KeycloakInvalidGrantException() : base(_errors) { }
 }
