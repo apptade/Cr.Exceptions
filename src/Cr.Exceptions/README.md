@@ -19,8 +19,8 @@ A high-performance .NET library to map external error codes into typed exception
 ```csharp
 public sealed class KeycloakInvalidGrantException : ValidationException
 {
-    private static readonly ImmutableArray<CrError> _errors
-        = [new("IdentityInvalidGrant", "The authorization grant is invalid.")];
+    private static readonly ImmutableArray<CrError> _errors =
+        [new("IdentityInvalidGrant", "The authorization grant is invalid.")];
 
     public KeycloakInvalidGrantException() : base(_errors) { }
 }
@@ -36,12 +36,6 @@ var factory = builder.Build();
 ```
 
 ### Receiving
-
-```csharp
-throw factory.Create(errorCode); // Throws KeyNotFoundException if no mapping exists.
-```
-
-**Or:**
 
 ```csharp
 if (factory.TryCreate(errorCode, out var exception)) throw exception;
@@ -62,8 +56,8 @@ if (factory.TryCreate(errorCode, out var exception)) throw exception;
 public sealed class UserInvalidCredentialsException : ValidationException
 {
     private static readonly ImmutableArray<CrError> _errors = [new("UserInvalidCredentials")];
-
-    public UserInvalidCredentialsException(Exception? innerException = null) : base(_errors, innerException) { }
+    
+    public UserInvalidCredentialsException(Exception? innerException = null) : base(_errors, DefaultMessage, innerException) { }
 }
 ```
 
@@ -79,31 +73,9 @@ var translator = builder.Build();
 ### Receiving
 
 ```csharp
-try
+if (translator.TryTranslate(ex, out var translatedException))
 {
-    // Your code
-}
-catch (Exception ex)
-{
-    throw translator.Translate(ex); // Throws KeyNotFoundException if no mapping exists.
-}
-```
-
-**Or:**
-
-```csharp
-try
-{
-    // Your code
-}
-catch (Exception ex)
-{
-    if (translator.TryTranslate(ex, out var translatedException))
-    {
-        throw translatedException;
-    }
-
-    throw;
+    throw translatedException;
 }
 ```
 
@@ -112,7 +84,7 @@ catch (Exception ex)
 ## Core
 
 **Base:** All custom exceptions inherit from the `CrException` class. 
-It carries an `ImmutableArray` of structured error details (zero or more `CrError` instances):
+It carries an `ImmutableArray` of structured error details *(zero or more `CrError` instances):*
 
 ```csharp
 record class CrError(string Code, string? Message = null);
